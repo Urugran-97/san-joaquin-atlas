@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://urugran-97.github.io/san-joaquin-atlas/sitemap.xml
