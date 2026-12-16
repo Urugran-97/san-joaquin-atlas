@@ -7,3 +7,5 @@ credit: "San Joaquin County Atlas" and the original source named in each dataset
 This license does NOT cover material that belongs to a source and carries its own terms. Several sources'
 terms have not been reviewed yet (see the About this data page). The California Natural Diversity Database
 (CNDDB) is proprietary and may not be redistributed; it is not part of this repository.
+
+Source note: the water layer is derived from US Census Bureau TIGER/Line 2023 files, which are in the public domain.
