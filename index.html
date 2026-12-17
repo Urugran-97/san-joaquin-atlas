@@ -335,7 +335,7 @@
           <tr><td><a href="#nature">Nature</a></td><td><span class="pill next">Empty</span></td><td>Not loaded yet</td></tr>
           <tr><td><a href="#history">History</a></td><td><span class="pill next">Partial</span></td><td>Farm value by year, 2005–2025</td></tr>
           <tr><td><a href="#forecast">Trend explorer</a></td><td><span class="pill next">Partial</span></td><td>Farm value and population scenarios</td></tr>
-          <tr><td><a href="#map">3D map</a></td><td><span class="pill live">New</span></td><td>Real terrain, city columns, scenario years</td></tr>
+          <tr><td><a href="#map">3D map</a></td><td><span class="pill live">New</span></td><td>Real terrain, cities and communities, scenario years</td></tr>
           <tr><td><a href="#scenario">Scenario lab</a></td><td><span class="pill live">New</span></td><td>Population, land-use and habitat levers with odds to 2050</td></tr>
           <tr><td><a href="#sources">Data sources</a></td><td><span class="pill live">Live</span></td><td>Who publishes what</td></tr>
         </tbody>
@@ -580,10 +580,10 @@
     <h2>The county as terrain you can turn and step through time</h2>
   </div>
   <p class="note"><b>Illustrative scenarios, not predictions.</b> Do not use these results for land-use, financial, agricultural or engineering decisions. See the <a href="#terms">Terms of Use</a>.</p>
-  <p>Drag to rotate, scroll or pinch to zoom. Columns are cities, one kilometre of height for every 25,000 residents. Move the year slider and the columns, the county tint and the figures below follow the scenario set in the <a href="#scenario">Scenario lab</a>. The terrain is real elevation from NASA&#39;s radar survey (SRTM), with heights exaggerated by the slider. Hover or tap the map to read the elevation at a point.</p>
+  <p>Drag to rotate, scroll or pinch to zoom. Markers show the seven cities and 21 other communities; hover or tap a marker for its name and count. Move the year slider and the county tint and the figures below follow the scenario set in the <a href="#scenario">Scenario lab</a>. The terrain is real elevation from NASA&#39;s radar survey (SRTM), with heights exaggerated by the slider. Hover or tap the map to read the elevation at a point.</p>
 
   <div class="mapwrap" id="m-wrap">
-    <canvas id="m-canvas" tabindex="0" aria-label="3D map of San Joaquin County with city population columns. Arrow keys rotate, plus and minus zoom."></canvas>
+    <canvas id="m-canvas" tabindex="0" aria-label="3D map of San Joaquin County with markers for cities and communities. Arrow keys rotate, plus and minus zoom."></canvas>
     <div class="mcompass" aria-hidden="true">N ↑</div>
   </div>
 
@@ -632,7 +632,8 @@
         <tr><td>Rivers, sloughs, lakes and canals</td><td><span class="pill live">On the map</span></td><td>Blue areas and lines from US Census TIGER/Line 2023 water, simplified. Small ponds are left out.</td></tr>
         <tr><td>Elevation and terrain</td><td><span class="pill live">On the map</span></td><td>NASA SRTM: about 90 m grid on large screens and 250 m on phones; shaded relief, colour by height, contour lines</td></tr>
         <tr><td>County boundary</td><td><span class="pill live">On the map</span></td><td>US Census cartographic boundary, simplified to 33 points</td></tr>
-        <tr><td>City populations</td><td><span class="pill live">On the map</span></td><td>Columns. 2020 Census counts, moved forward by the scenario. City centres are approximate.</td></tr>
+        <tr><td>Other communities (21)</td><td><span class="pill live">On the map</span></td><td>Small markers with their 2020 Census counts. Not part of the scenario model. Positions are the Census Bureau&#39;s internal points for each place.</td></tr>
+        <tr><td>City populations</td><td><span class="pill live">On the map</span></td><td>Markers on the 3D map and circles sized by population on the 2D map. 2020 Census counts, moved forward by the scenario. City centres are approximate.</td></tr>
         <tr><td>Farmland, farm value, habitat proxy</td><td><span class="pill next">County total</span></td><td>County tint and figures only. The sources give acres for the whole county, not where they are.</td></tr>
         <tr><td>Species sightings and rare-species records</td><td><span class="pill next">Not loaded</span></td><td>Needs the CNDDB county file and an iNaturalist or GBIF export</td></tr>
         <tr><td>Farmland map polygons, preserves, parcels, flood zones, rivers</td><td><span class="pill next">Not loaded</span></td><td>Each is a downloadable spatial file that this workspace cannot fetch</td></tr>
@@ -681,7 +682,7 @@
       <p><b>Land.</b> New residents need new urban land at your density. Only growth uses land; if the county shrinks, nothing is converted back. That land comes from farmland and grazing land in the share you set.</p>
       <p><b>Farm value.</b> 2025 gross value ($3,356M, nominal) times the farmland remaining times your yearly growth, plus a swing that fades. The swing's size (about 11.6%) and its 0.61 year-to-year carry-over come from the 2005–2025 crop-report totals. Prices, weather, water supply and policy are not modelled, so the range reflects only how much the totals moved in the past.</p>
       <p><b>Habitat proxy.</b> Grazing land plus the acres you conserve each year plus any one-time change in 2030. The default of 950 acres a year is the average of the 2024 (1,416 acres) and 2025 (491 acres) San Joaquin County Multi-Species Habitat plan reports. It stands in for species availability. No species counts are loaded, so the model cannot say which species gain or lose.</p>
-      <p><b>City columns.</b> City figures for 2025 are 2020 Census counts plus the county's gain since then, split by each place's share of 2010–2020 growth. Later growth is split by the pattern you choose.</p>
+      <p><b>City figures.</b> City figures for 2025 are 2020 Census counts plus the county's gain since then, split by each place's share of 2010–2020 growth. Later growth is split by the pattern you choose.</p>
       <p><b>Left out.</b> Water supply, flooding, jobs, housing prices, migration policy, climate, and any reaction by people to the forecast itself.</p>
     </div>
   </details>
@@ -809,6 +810,18 @@
     <div><dt>How it was obtained</dt><dd>Downloaded as a GeoTIFF for the county&#39;s bounding box, cut to the county outline, then averaged into about 250 m cells (phones and the home page) and about 90 m cells (large screens, loaded when the 3D map is opened). The 90 m version has light smoothing on flat, noisy ground so farmland does not look grainy; slopes are left as measured. Heights are stored to a tenth of a metre. Heights are above sea level (EGM96 geoid).</dd></div>
     <div><dt>Known limitations</dt><dd>Heights are of the surface as the radar saw it, including trees and buildings, and carry vertical errors of several metres. The Delta and valley floor vary by less than that, so contours under 10 m there are not reliable. A few isolated spikes remain over water. The county outline used to cut the data is coarse. Height exaggeration on the map is visual only.</dd></div>
     <div><dt>Original</dt><dd><a href="https://doi.org/10.5069/G9445JDF">SRTM dataset record</a></dd></div>
+  </dl>
+</article>
+<article class="about" id="about-places">
+  <h3>Communities (census-designated places) <span class="pill next">Estimated or interpolated</span></h3>
+  <dl>
+    <div><dt>Source agency</dt><dd>Counts: California Department of Finance, 2020 Census PL 94-171 profile for San Joaquin County. Positions: US Census Bureau, 2023 Gazetteer Files (places).</dd></div>
+    <div><dt>Date range</dt><dd>April 1, 2020 counts</dd></div>
+    <div><dt>Retrieved</dt><dd>December 2026</dd></div>
+    <div><dt>License and terms</dt><dd>Census Bureau Gazetteer files are in the public domain. The Department of Finance profile reprints Census counts. <b>Needs review.</b></dd></div>
+    <div><dt>How it was obtained</dt><dd>The counts for the 21 census-designated places were copied from the profile. Each marker sits at the Census Bureau&#39;s internal point for the place, which is near its geographic centre and not always its built-up centre.</dd></div>
+    <div><dt>Known limitations</dt><dd>These places are statistical areas drawn for the Census and are not cities with a government. Their counts come from the redistricting file, while the seven cities in the model use a different 2020 table, so a figure can differ by a few dozen people. Several places border each other near Stockton, so their markers overlap. These communities are not projected by the scenario model.</dd></div>
+    <div><dt>Original</dt><dd><a href="https://dof.ca.gov/media/docs/forecasting/Demographics/2020-census-data/2020Census_PL942020_Profile_Calif_San-Joaquin.pdf">DOF 2020 Census profile (PDF)</a></dd></div>
   </dl>
 </article>
 <article class="about" id="about-water">
@@ -1332,6 +1345,30 @@
     { n: "Ripon", lat: 37.7416, lon: -121.1252, p20: 16024, g: 1616 },
     { n: "Escalon", lat: 37.7974, lon: -120.9966, p20: 7472, g: 349 }
   ];
+  var PLACES = [
+    { n: "Acampo", lat: 38.173529, lon: -121.279892, p20: 334 },
+    { n: "August", lat: 37.979644, lon: -121.26251, p20: 8628 },
+    { n: "Collierville", lat: 38.212831, lon: -121.264972, p20: 2094 },
+    { n: "Country Club", lat: 37.968036, lon: -121.340482, p20: 10777 },
+    { n: "Dogtown", lat: 38.208667, lon: -121.154809, p20: 2516 },
+    { n: "Farmington", lat: 37.929868, lon: -121.004367, p20: 220 },
+    { n: "French Camp", lat: 37.866024, lon: -121.274154, p20: 3770 },
+    { n: "Garden Acres", lat: 37.963697, lon: -121.22961, p20: 11398 },
+    { n: "Kennedy", lat: 37.929042, lon: -121.245783, p20: 3223 },
+    { n: "Lincoln Village", lat: 38.005471, lon: -121.333843, p20: 4401 },
+    { n: "Linden", lat: 38.01814, lon: -121.101562, p20: 1863 },
+    { n: "Lockeford", lat: 38.149128, lon: -121.154309, p20: 3333 },
+    { n: "Morada", lat: 38.038626, lon: -121.245892, p20: 4054 },
+    { n: "Mountain House", lat: 37.767301, lon: -121.544934, p20: 24499 },
+    { n: "Peters", lat: 37.976157, lon: -121.043809, p20: 708 },
+    { n: "Taft Mosswood", lat: 37.911954, lon: -121.282166, p20: 1636 },
+    { n: "Terminous", lat: 38.115256, lon: -121.489558, p20: 429 },
+    { n: "Thornton", lat: 38.229659, lon: -121.426063, p20: 1004 },
+    { n: "Victor", lat: 38.138465, lon: -121.19876, p20: 313 },
+    { n: "Waterloo", lat: 38.036452, lon: -121.184555, p20: 534 },
+    { n: "Woodbridge", lat: 38.172065, lon: -121.308915, p20: 4031 }
+  ];
+  var MARKS = CITIES.map(function (c) { return { n: c.n, lat: c.lat, lon: c.lon, r: 0.7, lab: true }; }).concat(PLACES.map(function (c) { return { n: c.n, lat: c.lat, lon: c.lon, r: 0.4, lab: c.n === "Mountain House", p20: c.p20 }; }));
   var UNINC = { n: "Unincorporated", p20: 163194, g: 22240 };
   var ALL = CITIES.concat([UNINC]);
   function norm(a) { var s = a.reduce(function (x, y) { return x + y; }, 0); return a.map(function (x) { return x / s; }); }
@@ -1619,8 +1656,8 @@
     var dl = new T3.DirectionalLight(0xffffff, 0.85); dl.position.set(-50, 45, -50); scene.add(dl);
     buildTerrain();
     window.__sjGrid = new T3.GridHelper(160, 32, 0x888888, 0x888888); window.__sjGrid.position.y = -0.6; scene.add(window.__sjGrid);
-    CITIES.forEach(function (c) {
-      var m = new T3.Mesh(new T3.CylinderGeometry(1.2, 1.2, 1, 24), new T3.MeshLambertMaterial({ color: 0x0a6a5b }));
+    MARKS.forEach(function (c) {
+      var m = new T3.Mesh(new T3.SphereGeometry(c.r, 16, 12), new T3.MeshLambertMaterial({ color: 0x0a6a5b }));
       var p = proj(c.lon, c.lat); m.position.set(p[0], 1, -p[1]); m.userData.i = cols.length; cityEl.push(Math.max(0, elAt(c.lon, c.lat) || 0)); scene.add(m); cols.push(m);
       var l = document.createElement("div"); l.className = "mlab"; wrap.appendChild(l); labs.push(l);
     });
@@ -1714,7 +1751,9 @@
     var hud = [["Year", String(Y0 + i), ""], ["Residents", fmt(pm), (pm / P2025 * 100 - 100).toFixed(1) + "% vs 2025"], ["Farmland", fmt(q.farm.mid[i]) + " ac", (q.farm.mid[i] / F0 * 100 - 100).toFixed(1) + "%"], ["Farm value", fmtV(q.val.mid[i]), "nominal, " + fmtV(q.val.lo[i]) + "–" + fmtV(q.val.hi[i])], ["Habitat proxy", fmt(q.hab.mid[i]) + " ac", (q.hab.mid[i] / G0 * 100 - 100).toFixed(1) + "%"]];
     $("m-hud").innerHTML = hud.map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + (r[2] ? "<small>" + r[2] + "</small>" : "") + "</dd></div>"; }).join("");
     var th2 = "<thead><tr><th>Place</th><th class=num>Residents</th><th class=num>vs 2025</th></tr></thead><tbody>";
-    ALL.forEach(function (c, k) { var d = window.__sjCity[k] - city25[k]; th2 += "<tr><td>" + c.n + (k === 7 ? " <small>(no column)</small>" : "") + "</td><td class=num>" + fmt(window.__sjCity[k]) + "</td><td class=num>" + (d >= 0 ? "+" : "") + fmt(d) + "</td></tr>"; });
+    ALL.forEach(function (c, k) { var d = window.__sjCity[k] - city25[k]; th2 += "<tr><td>" + c.n + (k === 7 ? " <small>(no marker)</small>" : "") + "</td><td class=num>" + fmt(window.__sjCity[k]) + "</td><td class=num>" + (d >= 0 ? "+" : "") + fmt(d) + "</td></tr>"; });
+    th2 += '<tr><th colspan="3" scope="colgroup">Other communities: 2020 Census count, not projected</th></tr>';
+    PLACES.slice().sort(function (a, b) { return b.p20 - a.p20; }).forEach(function (c) { th2 += "<tr><td>" + c.n + "</td><td class=num>" + fmt(c.p20) + "</td><td class=num>n/a</td></tr>"; });
     $("m-cities").innerHTML = th2 + "</tbody>";
     draw2d();
   }
@@ -1727,19 +1766,19 @@
     readTheme();
     terr.scale.y = exag; applyTint();
     var city = window.__sjCity || city25;
-    cols.forEach(function (m, k) { var hh = Math.max(0.05, city[k] / 25000), base = (cityEl[k] || 0) / 1000 * exag; m.scale.y = hh; m.position.y = base + hh / 2; });
+    cols.forEach(function (m, k) { m.position.y = (cityEl[k] || 0) / 1000 * exag + MARKS[k].r; });
     var sp = Math.sin(view.pol), tg = new T3.Vector3(0, 0, 0);
     camera.position.set(view.dist * sp * Math.sin(view.az), view.dist * Math.cos(view.pol), view.dist * sp * Math.cos(view.az)); camera.lookAt(tg);
     renderer.render(scene, camera);
     labs.forEach(function (l, k) {
-      l.style.display = showLabels ? "" : "none"; if (!showLabels) return;
-      var v = cols[k].position.clone(); v.y += cols[k].scale.y / 2 + 0.6; v.project(camera);
-      l.style.transform = "translate(" + ((v.x * 0.5 + 0.5) * w).toFixed(1) + "px," + ((-v.y * 0.5 + 0.5) * h + (CITIES[k].n === "Manteca" ? 26 : 0)).toFixed(1) + "px) translate(-50%,-100%)";
-      l.textContent = CITIES[k].n + " " + fmtC(city[k]);
+      var mk = MARKS[k], on = showLabels && mk.lab; l.style.display = on ? "" : "none"; if (!on) return;
+      var v = cols[k].position.clone(); v.y += mk.r + 0.5; v.project(camera);
+      l.style.transform = "translate(" + ((v.x * 0.5 + 0.5) * w).toFixed(1) + "px," + ((-v.y * 0.5 + 0.5) * h + (mk.n === "Manteca" ? 26 : 0)).toFixed(1) + "px) translate(-50%,-100%)";
+      l.textContent = k < 7 ? mk.n + " " + fmtC(city[k]) : mk.n + " " + fmtC(mk.p20);
     });
   }
   function bindMap() {
-    var ptrs = {}, last = 0, lastHover = 0, ray = new T3.Raycaster();
+    var ptrs = {}, last = 0, lastHover = 0, ray = new T3.Raycaster(), tipEl = null;
     function hover(e) {
       var now = Date.now(); if (e.type !== "click" && (now - lastHover < 60 || e.buttons)) return; lastHover = now;
       var r = cv.getBoundingClientRect(); ray.setFromCamera(new T3.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height * 2 - 1)), camera);
@@ -1750,6 +1789,15 @@
         if (el != null && p.y <= Math.max(el, 0) / 1000 * exag + 0.02) { hit = [lon, lat]; break; }
       }
       $("m-elev").textContent = hit ? elevText(hit[0], hit[1]) : "Hover or tap the map to read the elevation.";
+      if (!tipEl) { tipEl = document.createElement("div"); tipEl.className = "mlab"; tipEl.style.zIndex = "2"; wrap.appendChild(tipEl); }
+      var mx = e.clientX - r.left, my = e.clientY - r.top, best = -1, bd = 484, bx = 0, by = 0;
+      cols.forEach(function (m, k) { var v = m.position.clone().project(camera), x = (v.x * 0.5 + 0.5) * r.width, y = (-v.y * 0.5 + 0.5) * r.height, dd = (x - mx) * (x - mx) + (y - my) * (y - my); if (dd < bd) { bd = dd; best = k; bx = x; by = y; } });
+      if (best < 0) { tipEl.style.display = "none"; }
+      else {
+        var mk = MARKS[best], cc = window.__sjCity || city25;
+        tipEl.textContent = best < 7 ? mk.n + ": " + fmt(cc[best]) + " residents in the scenario year" : mk.n + ": " + fmt(mk.p20) + " residents in 2020 (not projected)";
+        tipEl.style.display = ""; tipEl.style.transform = "translate(" + bx.toFixed(1) + "px," + (by - 12).toFixed(1) + "px) translate(-50%,-100%)";
+      }
     }
     cv.addEventListener("pointermove", hover); cv.addEventListener("click", hover);
     $("m-exag").addEventListener("input", function () { exag = parseFloat(this.value); $("m-exag-v").textContent = exag + "×"; drawMapSoon(); });
@@ -1810,6 +1858,10 @@
     var fill = "none";
     if (ratio != null) { var t = Math.max(-1, Math.min(1, (ratio - 1) / 0.25)); fill = "color-mix(in srgb, var(" + (t < 0 ? "--warm" : "--accent") + ") " + Math.round(Math.abs(t) * 70) + "%, var(--panel))"; }
     var s = '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="Map of San Joaquin County with circles for the seven cities, sized by population, on shaded terrain"><image aria-hidden="true" href="' + demImage() + '" x="' + X((DEM.x0 - LON0) * KX).toFixed(1) + '" y="' + Yy((DEM.y1 - LAT0) * KY).toFixed(1) + '" width="' + (((DEM.x1 - DEM.x0) * KX) * sc).toFixed(1) + '" height="' + (((DEM.y1 - DEM.y0) * KY) * sc).toFixed(1) + '" preserveAspectRatio="none"/><path d="' + d + '" style="fill:' + fill + ';fill-opacity:.4;stroke:var(--ink);stroke-width:1.2"/>' + (WSVG ? '<g transform="translate(' + (ox - BX0 * sc).toFixed(2) + " " + (pad + BY1 * sc).toFixed(2) + ") scale(" + sc.toFixed(4) + " -" + sc.toFixed(4) + ')">' + WSVG + "</g>" : "");
+    if (!link) PLACES.forEach(function (c) {
+      var p = proj(c.lon, c.lat), x = X(p[0]), y = Yy(p[1]);
+      s += '<g><title>' + c.n + ": " + fmt(c.p20) + ' residents in 2020 (not projected)</title><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.2" style="fill:var(--accent);fill-opacity:.55;stroke:var(--bg);stroke-width:1"/>' + (c.n === "Mountain House" ? '<text x="' + (x - 2).toFixed(1) + '" y="' + (y - 9).toFixed(1) + '" style="font:500 11px var(--mono);fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px">' + c.n + "</text>" : "") + "</g>";
+    });
     CITIES.forEach(function (c, k) {
       var p = proj(c.lon, c.lat), r = 3 + 17 * Math.sqrt(vals[k] / 320802), x = X(p[0]), y = Yy(p[1]), left = LEFT[c.n] === 1, above = LEFT[c.n] === 2;
       s += '<g><title>' + c.n + ": " + fmt(vals[k]) + '</title><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(1) + '" style="fill:var(--accent);fill-opacity:.8;stroke:var(--bg);stroke-width:1.5"/><text x="' + (above ? x : x + (left ? -r - 4 : r + 4)).toFixed(1) + '" y="' + (above ? y - r - 5 : y + 4).toFixed(1) + '" text-anchor="' + (above ? "start" : left ? "end" : "start") + '" style="font:500 11px var(--mono);fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px">' + c.n + " " + fmtC(vals[k]) + "</text></g>";
@@ -1877,7 +1929,7 @@
         scene.remove(terr);
         terr.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
         tintSig = ""; themeKey = ""; buildTerrain();
-        CITIES.forEach(function (c, k) { cityEl[k] = Math.max(0, elAt(c.lon, c.lat) || 0); });
+        MARKS.forEach(function (c, k) { cityEl[k] = Math.max(0, elAt(c.lon, c.lat) || 0); });
       }
       draw2d(); drawMapSoon();
     };
@@ -1932,13 +1984,14 @@
     ["Nature", "Species and habitat (records not loaded yet)", "nature", "species wildlife habitat birds plants rare endangered biology cranes conservation"],
     ["History", "Farm value by year, 2005–2025", "history", "history past years crop reports time series trend"],
     ["Trend explorer", "Farm value and population extended forward", "forecast", "forecast trend projection future growth model predict"],
-    ["3D map", "Real terrain, city columns, scenario years", "map", "map 3d 2d topographic cities geography"],
+    ["3D map", "Real terrain, cities and communities, scenario years", "map", "map 3d 2d topographic cities geography"],
     ["Scenario lab", "Change population, land use, habitat; see odds to 2050", "scenario", "scenario model psychohistory seldon simulation what if monte carlo threshold lever"],
     ["Data sources", "Who publishes what", "sources", "sources agencies publishers links"],
     ["About this data", "Source, dates, license and limits for each dataset", "about", "provenance license limitations retrieved citation about data"],
     ["Privacy", "What the site collects, and who else sees your visit", "privacy", "privacy cookies analytics data collection tracking fonts github logs"],
     ["Terms of Use", "Disclaimers, acceptable use, licensing", "terms", "terms legal disclaimer liability privacy license warranty contact corrections"]
   ].map(function (r) { return { t: r[0], s: r[1], h: r[2], k: r[3] }; });
+  ["Mountain House", "Country Club", "Garden Acres", "August", "Woodbridge", "Lockeford", "Linden", "Morada", "Lincoln Village", "Acampo", "Collierville", "Dogtown", "Farmington", "French Camp", "Kennedy", "Peters", "Taft Mosswood", "Terminous", "Thornton", "Victor", "Waterloo"].forEach(function (c) { IDX.push({ t: c, s: "Community on the map", h: "map", k: "community town place census designated " + c }); });
   ["Stockton", "Tracy", "Manteca", "Lodi", "Lathrop", "Ripon", "Escalon"].forEach(function (c) { IDX.push({ t: c, s: "City on the map", h: "map", k: "city town place " + c }); });
   ["Almonds", "Walnuts", "Cherries", "Grapes", "Tomatoes", "Milk", "Hay", "Apples", "Asparagus", "Blueberries", "Cattle and calves", "Eggs and chicken", "Grain corn", "Melons", "Potatoes", "Silage"].forEach(function (c) { IDX.push({ t: c, s: "Crop, in Agriculture and History", h: "agriculture", k: "crop commodity " + c }); });
   [["Residents: 823,815", "July 2025 Census estimate", "people", "population residents people"], ["Farm gross value: $3.35B+", "2025 crop year", "agriculture", "farm gross value dollars money"], ["Median household income: $92,179", "2020–2024, 2024 dollars", "people", "income wages"], ["Unemployment rate: 6.2%", "EDD, September 2026", "people", "jobs labor unemployment"], ["Median home value: $530,700", "ACS 2020–2024", "people", "housing home price value"], ["Population 2050: 956,344", "SJCOG draft forecast", "people", "projection forecast future population"], ["Farms: 3,439", "USDA Census of Agriculture 2022", "agriculture", "farms census farm size acres"]].forEach(function (r) { IDX.push({ t: r[0], s: r[1], h: r[2], k: r[3] }); });
