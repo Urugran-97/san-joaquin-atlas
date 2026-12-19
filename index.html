@@ -580,7 +580,7 @@
     <h2>The county as terrain you can turn and step through time</h2>
   </div>
   <p class="note"><b>Illustrative scenarios, not predictions.</b> Do not use these results for land-use, financial, agricultural or engineering decisions. See the <a href="#terms">Terms of Use</a>.</p>
-  <p>Drag to rotate, scroll or pinch to zoom. Markers show the seven cities and 21 other communities; hover or tap a marker for its name and count. Move the year slider and the county tint and the figures below follow the scenario set in the <a href="#scenario">Scenario lab</a>. The terrain is real elevation from NASA&#39;s radar survey (SRTM), with heights exaggerated by the slider. Hover or tap the map to read the elevation at a point.</p>
+  <p>Drag to rotate, scroll or pinch to zoom. Each of the seven cities has a landmark icon (see the layers table below the map) and the 21 other communities are small dots. Hover or tap a marker for its name and count. Move the year slider and the county tint and the figures below follow the scenario set in the <a href="#scenario">Scenario lab</a>. The terrain is real elevation from NASA&#39;s radar survey (SRTM), with heights exaggerated by the slider. Hover or tap the map to read the elevation at a point.</p>
 
   <div class="mapwrap" id="m-wrap">
     <canvas id="m-canvas" tabindex="0" aria-label="3D map of San Joaquin County with markers for cities and communities. Arrow keys rotate, plus and minus zoom."></canvas>
@@ -632,6 +632,7 @@
         <tr><td>Rivers, sloughs, lakes and canals</td><td><span class="pill live">On the map</span></td><td>Blue areas and lines from US Census TIGER/Line 2023 water, simplified. Small ponds are left out.</td></tr>
         <tr><td>Elevation and terrain</td><td><span class="pill live">On the map</span></td><td>NASA SRTM: about 90 m grid on large screens and 250 m on phones; shaded relief, colour by height, contour lines</td></tr>
         <tr><td>County boundary</td><td><span class="pill live">On the map</span></td><td>US Census cartographic boundary, simplified to 33 points</td></tr>
+        <tr><td>City landmark icons</td><td><span class="pill live">On the map</span></td><td>Simple symbols, not to scale: Port of Stockton, Grand Theatre (Tracy), Great Wolf Lodge (Manteca), Tesla Megafactory (Lathrop), Lodi Arch, an almond tree (Ripon) and a walnut (Escalon). They mark the city, not the landmark&#39;s exact position.</td></tr>
         <tr><td>Other communities (21)</td><td><span class="pill live">On the map</span></td><td>Small markers with their 2020 Census counts. Not part of the scenario model. Positions are the Census Bureau&#39;s internal points for each place.</td></tr>
         <tr><td>City populations</td><td><span class="pill live">On the map</span></td><td>Markers on the 3D map and circles sized by population on the 2D map. 2020 Census counts, moved forward by the scenario. City centres are approximate.</td></tr>
         <tr><td>Farmland, farm value, habitat proxy</td><td><span class="pill next">County total</span></td><td>County tint and figures only. The sources give acres for the whole county, not where they are.</td></tr>
@@ -810,6 +811,20 @@
     <div><dt>How it was obtained</dt><dd>Downloaded as a GeoTIFF for the county&#39;s bounding box, cut to the county outline, then averaged into about 250 m cells (phones and the home page) and about 90 m cells (large screens, loaded when the 3D map is opened). The 90 m version has light smoothing on flat, noisy ground so farmland does not look grainy; slopes are left as measured. Heights are stored to a tenth of a metre. Heights are above sea level (EGM96 geoid).</dd></div>
     <div><dt>Known limitations</dt><dd>Heights are of the surface as the radar saw it, including trees and buildings, and carry vertical errors of several metres. The Delta and valley floor vary by less than that, so contours under 10 m there are not reliable. A few isolated spikes remain over water. The county outline used to cut the data is coarse. Height exaggeration on the map is visual only.</dd></div>
     <div><dt>Original</dt><dd><a href="https://doi.org/10.5069/G9445JDF">SRTM dataset record</a></dd></div>
+  </dl>
+</article>
+<article class="about" id="about-landmarks">
+  <h3>City landmark icons <span class="pill next">Editorial choice</span></h3>
+  <dl>
+    <div><dt>What they are</dt><dd>One symbol for each of the seven cities on the 3D map. The site owner chose them as something each city is known for. They are simple drawings, not to scale, and they sit on the city centre point rather than where the real landmark stands.</dd></div>
+    <div><dt>Stockton</dt><dd>Port of Stockton: a deep-water inland port linked to the Pacific through San Francisco Bay, which earns the city the nickname &quot;California&#39;s Inland Port&quot;. <a href="https://www.redfin.com/blog/what-is-stockton-known-for/">Redfin, What is Stockton known for?</a></dd></div>
+    <div><dt>Tracy</dt><dd>Grand Theatre: a restored 1923 vaudeville theatre in historic downtown. <a href="https://cityoftracy.org/services/visitors">City of Tracy, visitors</a></dd></div>
+    <div><dt>Manteca</dt><dd>Great Wolf Lodge Northern California: an indoor water-park resort at 2500 Daniels Street that opened in 2021. <a href="https://www.greatwolf.com/northern-california/about-us">Great Wolf Lodge</a></dd></div>
+    <div><dt>Lathrop</dt><dd>Tesla Megafactory: the first Tesla plant dedicated to Megapack utility-scale batteries, reported in 2021. <a href="https://techcrunch.com/2021/09/23/teslas-battery-manufacturing-megafactory-breaks-ground-in-california">TechCrunch</a></dd></div>
+    <div><dt>Lodi</dt><dd>Lodi Arch: a Mission Revival ceremonial arch built in 1907 for the Lodi Tokay Carnival and a California Historical Landmark since 1980. <a href="https://ohp.parks.ca.gov/ListedResources/Detail/931">California Office of Historic Preservation</a></dd></div>
+    <div><dt>Ripon</dt><dd>An almond tree, for the city&#39;s nickname &quot;Almond Capital of the World&quot; and its almond-based farm economy. <a href="https://en.wikipedia.org/wiki/Ripon,_California">Wikipedia, Ripon</a></dd></div>
+    <div><dt>Escalon</dt><dd>A walnut, for DeRuosi Nut, described as one of the largest walnut-processing facilities in the world, which is based in the city. <a href="https://en.wikipedia.org/wiki/Escalon,_California">Wikipedia, Escalon</a></dd></div>
+    <div><dt>Known limitations</dt><dd>&quot;Most famous&quot; is a judgment call, and other people would choose differently. Facts come from the pages linked above and were not checked against a second source. Business and attraction details can change.</dd></div>
   </dl>
 </article>
 <article class="about" id="about-places">
@@ -1368,7 +1383,8 @@
     { n: "Waterloo", lat: 38.036452, lon: -121.184555, p20: 534 },
     { n: "Woodbridge", lat: 38.172065, lon: -121.308915, p20: 4031 }
   ];
-  var MARKS = CITIES.map(function (c) { return { n: c.n, lat: c.lat, lon: c.lon, r: 0.7, lab: true }; }).concat(PLACES.map(function (c) { return { n: c.n, lat: c.lat, lon: c.lon, r: 0.4, lab: c.n === "Mountain House", p20: c.p20 }; }));
+  var LM = { Stockton: ["Port of Stockton", 2.1], Tracy: ["Grand Theatre", 1.9], Manteca: ["Great Wolf Lodge", 1.8], Lathrop: ["Tesla Megafactory", 1.0], Lodi: ["Lodi Arch", 2.0], Ripon: ["Almond tree", 2.0], Escalon: ["Walnut", 1.4] };
+  var MARKS = CITIES.map(function (c) { return { n: c.n, lat: c.lat, lon: c.lon, r: 0.7, lab: true, lm: LM[c.n][0], h: LM[c.n][1] * 1.6 }; }).concat(PLACES.map(function (c) { return { n: c.n, lat: c.lat, lon: c.lon, r: 0.4, lab: c.n === "Mountain House", p20: c.p20 }; }));
   var UNINC = { n: "Unincorporated", p20: 163194, g: 22240 };
   var ALL = CITIES.concat([UNINC]);
   function norm(a) { var s = a.reduce(function (x, y) { return x + y; }, 0); return a.map(function (x) { return x / s; }); }
@@ -1657,7 +1673,7 @@
     buildTerrain();
     window.__sjGrid = new T3.GridHelper(160, 32, 0x888888, 0x888888); window.__sjGrid.position.y = -0.6; scene.add(window.__sjGrid);
     MARKS.forEach(function (c) {
-      var m = new T3.Mesh(new T3.SphereGeometry(c.r, 16, 12), new T3.MeshLambertMaterial({ color: 0x0a6a5b }));
+      var m = c.lm ? buildLandmark(c.n) : new T3.Mesh(new T3.SphereGeometry(c.r, 16, 12), new T3.MeshLambertMaterial({ color: 0x0a6a5b }));
       var p = proj(c.lon, c.lat); m.position.set(p[0], 1, -p[1]); m.userData.i = cols.length; cityEl.push(Math.max(0, elAt(c.lon, c.lat) || 0)); scene.add(m); cols.push(m);
       var l = document.createElement("div"); l.className = "mlab"; wrap.appendChild(l); labs.push(l);
     });
@@ -1738,7 +1754,7 @@
     colors = { bg: new T3.Color(v[0]), panel: new T3.Color(v[1]), line: new T3.Color(v[2]), accent: new T3.Color(v[3]), warm: new T3.Color(v[4]), ink: new T3.Color(v[5]) };
     scene.background = colors.panel;
     window.__sjGrid.material.color.copy(colors.line); edgeLine.material.color.copy(colors.ink); cMinor.material.color.copy(colors.ink); cMajor.material.color.copy(colors.ink); wallMat.color.copy(colors.ink).lerp(colors.panel, 0.55); tintSig = "";
-    cols.forEach(function (m) { m.material.color.copy(colors.accent); });
+    cols.forEach(function (m) { m.traverse(function (o) { if (o.material) o.material.color.copy(colors.accent); }); });
   }
   function mapState() {
     var tint = $("m-tint").value, i = yearIdx, ratio = 1, q = res.Q;
@@ -1766,14 +1782,14 @@
     readTheme();
     terr.scale.y = exag; applyTint();
     var city = window.__sjCity || city25;
-    cols.forEach(function (m, k) { m.position.y = (cityEl[k] || 0) / 1000 * exag + MARKS[k].r; });
+    cols.forEach(function (m, k) { m.position.y = (cityEl[k] || 0) / 1000 * exag + (MARKS[k].lm ? 0 : MARKS[k].r); });
     var sp = Math.sin(view.pol), tg = new T3.Vector3(0, 0, 0);
     camera.position.set(view.dist * sp * Math.sin(view.az), view.dist * Math.cos(view.pol), view.dist * sp * Math.cos(view.az)); camera.lookAt(tg);
     renderer.render(scene, camera);
     labs.forEach(function (l, k) {
       var mk = MARKS[k], on = showLabels && mk.lab; l.style.display = on ? "" : "none"; if (!on) return;
-      var v = cols[k].position.clone(); v.y += mk.r + 0.5; v.project(camera);
-      l.style.transform = "translate(" + ((v.x * 0.5 + 0.5) * w).toFixed(1) + "px," + ((-v.y * 0.5 + 0.5) * h + (mk.n === "Manteca" ? 26 : 0)).toFixed(1) + "px) translate(-50%,-100%)";
+      var v = cols[k].position.clone(); v.y += (mk.lm ? mk.h : mk.r) + 0.5; v.project(camera);
+      l.style.transform = "translate(" + ((v.x * 0.5 + 0.5) * w).toFixed(1) + "px," + ((-v.y * 0.5 + 0.5) * h + (mk.n === "Lathrop" ? -18 : 0)).toFixed(1) + "px) translate(-50%,-100%)";
       l.textContent = k < 7 ? mk.n + " " + fmtC(city[k]) : mk.n + " " + fmtC(mk.p20);
     });
   }
@@ -1791,11 +1807,11 @@
       $("m-elev").textContent = hit ? elevText(hit[0], hit[1]) : "Hover or tap the map to read the elevation.";
       if (!tipEl) { tipEl = document.createElement("div"); tipEl.className = "mlab"; tipEl.style.zIndex = "2"; wrap.appendChild(tipEl); }
       var mx = e.clientX - r.left, my = e.clientY - r.top, best = -1, bd = 484, bx = 0, by = 0;
-      cols.forEach(function (m, k) { var v = m.position.clone().project(camera), x = (v.x * 0.5 + 0.5) * r.width, y = (-v.y * 0.5 + 0.5) * r.height, dd = (x - mx) * (x - mx) + (y - my) * (y - my); if (dd < bd) { bd = dd; best = k; bx = x; by = y; } });
+      cols.forEach(function (m, k) { var v = m.position.clone(); v.y += (MARKS[k].h || MARKS[k].r) / 2; v.project(camera); var x = (v.x * 0.5 + 0.5) * r.width, y = (-v.y * 0.5 + 0.5) * r.height, dd = (x - mx) * (x - mx) + (y - my) * (y - my); if (dd < bd) { bd = dd; best = k; bx = x; by = y; } });
       if (best < 0) { tipEl.style.display = "none"; }
       else {
         var mk = MARKS[best], cc = window.__sjCity || city25;
-        tipEl.textContent = best < 7 ? mk.n + ": " + fmt(cc[best]) + " residents in the scenario year" : mk.n + ": " + fmt(mk.p20) + " residents in 2020 (not projected)";
+        tipEl.textContent = best < 7 ? mk.n + ": " + fmt(cc[best]) + " residents in the scenario year. Icon: " + mk.lm : mk.n + ": " + fmt(mk.p20) + " residents in 2020 (not projected)";
         tipEl.style.display = ""; tipEl.style.transform = "translate(" + bx.toFixed(1) + "px," + (by - 12).toFixed(1) + "px) translate(-50%,-100%)";
       }
     }
@@ -1901,6 +1917,38 @@
       draw2d(); if (loaded && tmesh) addWater3d(); drawMapSoon();
     };
     document.head.appendChild(sc);
+  }
+  function buildLandmark(name) {
+    var g = new T3.Group(), M = new T3.MeshLambertMaterial({ color: 0x0a6a5b });
+    function bx(w, h, d, x, y, z) { var m = new T3.Mesh(new T3.BoxGeometry(w, h, d), M); m.position.set(x, y + h / 2, z); g.add(m); return m; }
+    function cy(rt, rb, h, x, y, z) { var m = new T3.Mesh(new T3.CylinderGeometry(rt, rb, h, 14), M); m.position.set(x, y + h / 2, z); g.add(m); return m; }
+    function sp(r, x, y, z, sx, sy, sz) { var m = new T3.Mesh(new T3.SphereGeometry(r, 14, 10), M); m.position.set(x, y, z); m.scale.set(sx || 1, sy || 1, sz || 1); g.add(m); return m; }
+    if (name === "Lodi") {
+      bx(0.4, 1.15, 0.4, -0.66, 0, 0); bx(0.4, 1.15, 0.4, 0.66, 0, 0);
+      var a = new T3.Mesh(new T3.TorusGeometry(0.66, 0.2, 8, 24, Math.PI), M); a.position.set(0, 1.15, 0); g.add(a);
+    } else if (name === "Stockton") {
+      bx(2.4, 0.4, 0.8, 0.2, 0, 0); bx(0.5, 0.3, 0.5, 0.5, 0.4, 0);
+      [[-0.3, 0.3], [-0.3, -0.3], [0.5, 0.3], [0.5, -0.3]].forEach(function (q) { bx(0.12, 1.5, 0.12, q[0], 0.4, q[1]); });
+      bx(2.2, 0.14, 0.16, 0.5, 1.9, 0); bx(0.2, 0.2, 0.2, 1.0, 1.7, 0);
+    } else if (name === "Tracy") {
+      bx(1.5, 1.0, 1.0, 0, 0, 0); bx(1.1, 0.35, 0.2, 0, 1.0, 0.35); bx(1.3, 0.12, 0.45, 0, 0.55, 0.7); bx(0.2, 1.1, 0.1, -0.6, 0.75, 0.55);
+    } else if (name === "Manteca") {
+      bx(1.8, 0.7, 0.9, 0, 0, 0);
+      var rg = new T3.CylinderGeometry(0.62, 0.62, 1.9, 3); rg.rotateZ(Math.PI / 2); rg.rotateX(-Math.PI / 2);
+      var rf = new T3.Mesh(rg, M); rf.position.set(0, 1.01, 0); g.add(rf);
+      bx(0.4, 1.3, 0.4, 0.7, 0, 0.5); cy(0, 0.3, 0.45, 0.7, 1.3, 0.5);
+    } else if (name === "Lathrop") {
+      bx(2.5, 0.1, 1.8, 0, 0, 0);
+      [-0.75, 0, 0.75].forEach(function (x) { bx(0.6, 0.9, 1.4, x, 0.1, 0); });
+    } else if (name === "Ripon") {
+      cy(0.1, 0.16, 0.8, 0, 0, 0);
+      sp(0.55, 0, 1.15, 0); sp(0.42, 0.4, 1.0, 0.15); sp(0.4, -0.38, 1.05, -0.1); sp(0.35, 0.05, 1.55, 0.05);
+    } else {
+      sp(0.7, 0, 0.7, 0, 1, 0.88, 0.88);
+      var ring = new T3.Mesh(new T3.TorusGeometry(0.7, 0.05, 8, 28), M); ring.position.set(0, 0.7, 0); ring.scale.set(1, 1, 1); g.add(ring);
+    }
+    g.scale.setScalar(1.6);
+    return g;
   }
   function addWater3d() {
     if (!WATERD || !tmesh) return;
